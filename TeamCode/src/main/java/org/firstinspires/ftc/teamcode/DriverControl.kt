@@ -19,13 +19,13 @@ import kotlin.math.max
 class DriverControl : LinearOpMode() {
     companion object {
         @JvmField
-        var invertX = false
+        var invertX = true
 
         @JvmField
-        var invertY = false
+        var invertY = true
 
         @JvmField
-        var invertSpin = false
+        var invertSpin = true
     }
 
     override fun runOpMode() {
