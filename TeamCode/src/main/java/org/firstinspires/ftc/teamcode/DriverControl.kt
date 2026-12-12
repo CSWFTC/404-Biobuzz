@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.helpers.Drivetrain
 import org.firstinspires.ftc.teamcode.helpers.GamepadButton
 import org.firstinspires.ftc.teamcode.helpers.Intake
 import org.firstinspires.ftc.teamcode.helpers.Outtake
+import org.firstinspires.ftc.teamcode.helpers.Transfer
 import kotlin.math.abs
 import kotlin.math.max
 
@@ -32,9 +33,11 @@ class DriverControl : LinearOpMode() {
         val dt = Drivetrain(hardwareMap)
         val intake = Intake(hardwareMap)
         val outtake = Outtake(hardwareMap)
+        val transfer = Transfer(hardwareMap)
 
         val intakeButton = GamepadButton { gamepad2.a }
         val fireButton = GamepadButton { gamepad2.y }
+        val transferButton = GamepadButton { gamepad2.left_bumper }
         val invertIntakeButton = GamepadButton { gamepad2.b }
 
         waitForStart()
@@ -61,6 +64,8 @@ class DriverControl : LinearOpMode() {
                     outtake.toggle()
                 if (invertIntakeButton.justPressed)
                     intake.invert()
+                if (transferButton.justPressed)
+                    transfer.toggle()
                 yield()
             }
             childJobs.cancel()
